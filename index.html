@@ -819,6 +819,17 @@
                   <button type="button" onclick="navigator.clipboard?.writeText('${invUrl}'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1400);" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold shrink-0 cursor-pointer">Copy</button>
                 </div>
               </div>
+              ${(d.managedEmail || d.managedAdPlatformId) ? `
+                <div class="p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-xs space-y-1">
+                  <div class="font-bold text-violet-900">Your Pre-Setup Account Credentials</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px] text-slate-800">
+                    <div>Email: <strong>${d.managedEmail || '—'}</strong></div>
+                    <div>Email Pass: <strong>${d.managedEmailPass || '—'}</strong></div>
+                    <div>Ad Platform ID: <strong>${d.managedAdPlatformId || '—'}</strong></div>
+                    <div>Ad Platform Pass: <strong>${d.managedAdPlatformPass || '—'}</strong></div>
+                  </div>
+                </div>
+              ` : ''}
             </div>
           `;
         }).join('');
