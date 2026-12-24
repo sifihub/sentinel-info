@@ -16,38 +16,41 @@
             <div class="text-[11px] font-mono text-emerald-700">sentiniel.info</div>
           </div>
         </div>
-        <nav class="flex items-center gap-2">
-          <button id="nav-claim" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">
-            Partner Collab (Claim Domain)
+        <nav class="flex flex-wrap items-center gap-2">
+          <button id="nav-claim" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">
+            Partner Collab
           </button>
-          <button id="nav-manage" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+          <button id="nav-manage" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
             Manage My Domain
+          </button>
+          <button id="nav-auth" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+            Sign In / Sign Up
           </button>
         </nav>
       </div>
     </header>
 
     <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
-      <!-- PAGE 1: PARTNER COLLAB & 3D MESH -->
+      <!-- PAGE 1: PARTNER COLLAB, 3D MESH, ABOUT SENTINEL & HOW TO EARN -->
       <section id="view-claim" class="space-y-6">
         <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center shadow-xs">
           <div class="space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-600/30 text-[11px] font-mono font-semibold text-emerald-700">
-              SENTINEL 3D EDGE NETWORK · CLAIM YOUR SUBDOMAIN
+              SENTINEL 3D EDGE NETWORK · PARTNER PROGRAM
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Claim Your Own <span class="text-emerald-700 font-mono">*.sentiniel.online</span> Domain
             </h1>
             <p class="text-sm text-slate-600 leading-relaxed">
-              First, claim your custom Sentinel subdomain (like <span class="font-mono font-semibold text-emerald-700">hello.sentiniel.online</span>).
-              Once claimed, you receive your <strong>Partner Key</strong> to connect any ad network (Banner, Native, Social Bar, Popunder) inside the dedicated <strong>Manage My Domain</strong> tab.
+              Launch your own branded Sentinel network link (like <span class="font-mono font-semibold text-emerald-700">hello.sentiniel.online</span>) with zero coding or server setup.
+              Your subdomain runs the entire Sentinel ecosystem automatically and lets you monetize with any ad network or request a 24-hour managed pre-setup.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <button id="open-claim-modal" type="button" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm cursor-pointer">
                 Collab &amp; Claim Domain
               </button>
               <button id="jump-manage-btn" type="button" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold cursor-pointer">
-                Already have a domain? Manage My Domain →
+                Manage My Domain →
               </button>
             </div>
           </div>
@@ -60,30 +63,67 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
-            <h3 class="text-sm font-bold text-slate-900">Step 1 · Claim Subdomain</h3>
-            <p class="text-xs text-slate-600">Pick <span class="font-mono">yourname.sentiniel.online</span> &amp; save your Partner Key.</p>
+        <!-- What Sentinel Provides -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">About Sentinel &amp; What We Provide</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-slate-900">Full Sentinel Platform</div>
+              <p class="text-slate-600">Community Hub, Hackathon Teams, Community Wars, Daily Rewards &amp; Movie/Game Verse pre-loaded on your subdomain.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-slate-900">Zero Hosting Cost</div>
+              <p class="text-slate-600">No need to buy hosting, servers, or build code — single-build edge routing handles everything automatically.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-slate-900">All Ad Networks Supported</div>
+              <p class="text-slate-600">Adsterra, Monetag, HilltopAds, Google AdSense, plus Banner, Native, Social Bar, Popunder &amp; Meta Verification.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-slate-900">24h Managed Pre-Setup</div>
+              <p class="text-slate-600">Don't have an ad account yet? Request a pre-configured Email + Adsterra ID + Ads setup ready within 24 hours.</p>
+            </div>
           </div>
-          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
-            <h3 class="text-sm font-bold text-slate-900">Step 2 · Add Ads in Manage</h3>
-            <p class="text-xs text-slate-600">Submit Banner, Native, Social Bar, Popunder &amp; Verification Meta tags.</p>
-          </div>
-          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
-            <h3 class="text-sm font-bold text-slate-900">Step 3 · Share &amp; Earn</h3>
-            <p class="text-xs text-slate-600">Non-irritable upside/footer banners + Partner Code referral earnings.</p>
+        </div>
+
+        <!-- How You Can Earn -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">How You Can Earn With Sentinel</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <div class="font-bold text-emerald-900">1. Direct Subdomain Ad Revenue</div>
+              <p class="text-slate-700">Share <span class="font-mono">yourname.sentiniel.online</span>. Every visitor sees non-irritable upside &amp; footer ads linked directly to your Adsterra / ad account.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <div class="font-bold text-emerald-900">2. Partner Code Referral Tree</div>
+              <p class="text-slate-700">Share your <span class="font-mono">sentiniel.info/?ref=PRT-...</span> link. When creators claim subdomains under your code, you earn shared ad impressions on their traffic too.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <div class="font-bold text-emerald-900">3. Direct Withdrawal Control</div>
+              <p class="text-slate-700">Track live views &amp; referrals in <strong>Manage My Domain</strong> and withdraw your earnings directly from your own Adsterra / Ad Network dashboard.</p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- PAGE 2: SEPARATE MANAGE MY DOMAIN VIEW -->
-      <section id="view-manage" class="hidden max-w-2xl mx-auto">
-        <form id="manage-form" class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 space-y-4 shadow-xs">
-          <div class="border-b border-slate-100 pb-3">
-            <h2 class="text-xl font-bold text-slate-900">Manage My Domain &amp; Ad Formats</h2>
-            <p class="text-xs text-slate-600 mt-0.5">
-              Enter your Subdomain and Partner Key to configure all ad formats (Banner, Native, Social Bar, Popunder/Popup, Verification Meta).
-            </p>
+      <section id="view-manage" class="hidden max-w-3xl mx-auto space-y-5">
+        <!-- Account Saved Domains Strip (when logged in) -->
+        <div id="account-domains-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
+          <div class="text-xs font-bold text-emerald-900">Your Saved Domains (<span id="acc-email-label"></span>)</div>
+          <div id="acc-domains-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Load Stats & Shareable Links Card -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Manage My Domain Dashboard</h2>
+              <p class="text-xs text-slate-600">Load your live views, shareable links, 24h pre-setup status, and ad formats.</p>
+            </div>
+            <button id="load-stats-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+              Load Stats &amp; Links
+            </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -97,6 +137,63 @@
             </label>
           </div>
 
+          <!-- Live Stats & Shareable Links Output -->
+          <div id="stats-panel" class="hidden pt-3 border-t border-slate-100 space-y-3">
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div id="st-views" class="text-xl font-bold font-mono text-slate-900">0</div>
+                <div class="text-[11px] text-slate-500 font-semibold">TOTAL VIEWS</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div id="st-refs" class="text-xl font-bold font-mono text-emerald-700">0</div>
+                <div class="text-[11px] text-slate-500 font-semibold">REFERRED DOMAINS</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div id="st-status" class="text-xs font-bold font-mono text-sky-700 mt-1">LIVE</div>
+                <div class="text-[11px] text-slate-500 font-semibold mt-1">STATUS</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-bold text-emerald-800 uppercase">Your Shareable Subdomain Link</div>
+                  <div id="st-sub-url" class="font-mono font-semibold text-slate-900"></div>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="copyText('st-sub-url', this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold cursor-pointer">Copy Link</button>
+                  <a id="st-sub-open" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-800">Open</a>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-bold text-slate-600 uppercase">Your Partner Referral Invite Link</div>
+                  <div id="st-inv-url" class="font-mono font-semibold text-slate-900"></div>
+                </div>
+                <button type="button" onclick="copyText('st-inv-url', this)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold cursor-pointer">Copy Invite</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Request Pre-Setup (Managed Email + Adsterra ID + App & Ads) -->
+        <div class="rounded-2xl bg-white border border-violet-200 p-5 space-y-3 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Need Email &amp; Adsterra ID Pre-Setup?</h3>
+              <p class="text-xs text-slate-600">Request a pre-configured Email, Adsterra ID, and ads ready in 24 hours.</p>
+            </div>
+            <button id="req-presetup-btn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer">
+              Request 24h Pre-Setup
+            </button>
+          </div>
+          <div id="presetup-msg" class="hidden p-3 rounded-xl bg-violet-50 border border-violet-200 text-xs text-violet-900"></div>
+        </div>
+
+        <!-- Ad Formats Form -->
+        <form id="manage-form" class="rounded-2xl bg-white border border-slate-200 p-6 space-y-3.5 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900">Configure All Ad Formats</h3>
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Ad Network *</span>
             <select id="m-net" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm">
@@ -107,32 +204,26 @@
               <option value="Other">Other Ad Network</option>
             </select>
           </label>
-
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Banner Ad Script URL (Upside &amp; Footer Banner)</span>
             <input id="m-banner" type="url" placeholder="https://.../invoke.js" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
-
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Native Banner Ad Script / URL (Optional)</span>
-            <input id="m-native" type="text" placeholder="https://... or zone script" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+            <input id="m-native" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
-
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Social Bar / Widget Ad URL (Optional)</span>
             <input id="m-socialbar" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
-
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Popup / Popunder Ad URL (Stored — Non-Intrusive Mode)</span>
             <input id="m-popunder" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
-
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Site Verification &lt;meta&gt; Tag (Optional)</span>
             <input id="m-meta" type="text" placeholder='<meta name="..." content="..." />' class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
-
           <div id="m-msg" class="hidden p-3 rounded-xl text-xs"></div>
           <button id="m-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">
             Save Ad Configuration
@@ -141,7 +232,7 @@
       </section>
     </main>
 
-    <!-- CLAIM SUBDOMAIN MODAL (DOMAIN FIRST — NO ADS ON CLAIM!) -->
+    <!-- CLAIM SUBDOMAIN MODAL -->
     <div id="claim-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -152,6 +243,9 @@
         <div id="claim-success" class="hidden p-6 text-center space-y-3">
           <div class="text-emerald-600 text-2xl font-bold">✓</div>
           <h4 class="text-base font-bold text-slate-900">Domain Claimed!</h4>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 font-semibold">
+            Important: Please take a screenshot or save your Subdomain, Partner Key, and Partner Code safely right now!
+          </div>
           <p class="text-xs text-slate-600">Your Subdomain: <span id="res-url" class="font-mono font-bold text-emerald-700"></span></p>
           <p class="text-xs text-slate-600">Partner Key (for Manage My Domain): <span id="res-key" class="font-mono font-bold text-slate-900"></span></p>
           <p class="text-xs text-slate-600">Shareable Partner Code: <span id="res-code" class="font-mono font-bold text-sky-700"></span></p>
@@ -165,9 +259,12 @@
           <input id="f-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
           <input id="f-social" type="url" required placeholder="Social Media Profile URL *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
           <input id="f-phone" type="tel" required placeholder="Mobile Number *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
-          <div class="flex items-center gap-1.5">
-            <input id="f-sub" type="text" required placeholder="Desired Subdomain (e.g. hello) *" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono lowercase" />
-            <span class="text-xs font-mono text-slate-500">.sentiniel.online</span>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <input id="f-sub" type="text" required placeholder="Desired Subdomain (e.g. hello) *" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono lowercase" />
+              <span class="text-xs font-mono text-slate-500">.sentiniel.online</span>
+            </div>
+            <div id="sub-avail-msg" class="text-[11px] font-mono mt-1 hidden"></div>
           </div>
           <input id="f-code" type="text" placeholder="Partner Code (Optional, e.g. PRT-HELLO)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono uppercase" />
           <div id="f-error" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
@@ -178,8 +275,30 @@
       </div>
     </div>
 
+    <!-- PARTNER SIGN IN / SIGN UP MODAL -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+      <div class="w-full max-w-sm rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <h3 class="text-base font-bold text-slate-900">Partner Account</h3>
+          <button id="close-auth-modal" type="button" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">✕</button>
+        </div>
+        <div class="p-5 space-y-3">
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button id="auth-tab-login" type="button" class="py-2 rounded-xl bg-emerald-600 text-white font-semibold cursor-pointer">Log In</button>
+            <button id="auth-tab-reg" type="button" class="py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold cursor-pointer">Sign Up</button>
+          </div>
+          <form id="auth-form" class="space-y-3">
+            <input id="a-name" type="text" placeholder="Your Name (Sign Up)" class="hidden w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+            <input id="a-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+            <input id="a-pass" type="password" required placeholder="Password (min 4 chars) *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+            <div id="a-err" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
+            <button id="a-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold cursor-pointer">Log In</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <script>
-      // 3D Rotating Node Mesh
       (function () {
         const c = document.getElementById('mesh3d');
         if (!c) return;
@@ -191,9 +310,7 @@
         });
         let ay = 0; const ax = 0.35;
         function draw() {
-          const w = c.width, h = c.height;
-          ctx.clearRect(0, 0, w, h);
-          ay += 0.006;
+          const w = c.width, h = c.height; ctx.clearRect(0, 0, w, h); ay += 0.006;
           const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
           const proj = nodes.map((n) => {
             const x1 = n.x * cy - n.z * sy, z1 = n.z * cy + n.x * sy;
@@ -220,6 +337,13 @@
         draw();
       })();
 
+      function copyText(elId, btn) {
+        const txt = document.getElementById(elId).textContent;
+        navigator.clipboard?.writeText(txt);
+        const orig = btn.textContent; btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      }
+
       const viewClaim = document.getElementById('view-claim');
       const viewManage = document.getElementById('view-manage');
       const navClaim = document.getElementById('nav-claim');
@@ -227,30 +351,17 @@
       function switchPage(page) {
         if (page === 'manage') {
           viewClaim.classList.add('hidden'); viewManage.classList.remove('hidden');
-          navManage.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
-          navClaim.className = 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
+          navManage.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
+          navClaim.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
         } else {
           viewManage.classList.add('hidden'); viewClaim.classList.remove('hidden');
-          navClaim.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
-          navManage.className = 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
+          navClaim.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
+          navManage.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
         }
       }
       navClaim.onclick = () => switchPage('claim');
       navManage.onclick = () => switchPage('manage');
       document.getElementById('jump-manage-btn').onclick = () => switchPage('manage');
-
-      const claimModal = document.getElementById('claim-modal');
-      const claimForm = document.getElementById('claim-form');
-      const claimSuccess = document.getElementById('claim-success');
-      const errBox = document.getElementById('f-error');
-      const refParam = new URLSearchParams(window.location.search).get('ref') || '';
-      if (refParam) document.getElementById('f-code').value = refParam.trim().toUpperCase();
-
-      document.getElementById('open-claim-modal').onclick = () => {
-        claimForm.classList.remove('hidden'); claimSuccess.classList.add('hidden'); errBox.classList.add('hidden'); claimModal.classList.remove('hidden');
-      };
-      document.getElementById('close-claim-modal').onclick = () => claimModal.classList.add('hidden');
-      document.getElementById('go-manage-after-claim').onclick = () => { claimModal.classList.add('hidden'); switchPage('manage'); };
 
       async function resolveFastestBackend() {
         const res = await fetch('https://pocomon9.github.io/sentinel/api-endpoint.json?t=' + Date.now(), { cache: 'no-store' });
@@ -270,8 +381,50 @@
         } catch { return list[0]; }
       }
 
+      // Live Subdomain Availability Check
+      const fSub = document.getElementById('f-sub');
+      const availMsg = document.getElementById('sub-avail-msg');
+      let availTimer = null;
+      let subAvailable = true;
+      fSub.oninput = () => {
+        clearTimeout(availTimer);
+        const val = fSub.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+        if (!val) { availMsg.classList.add('hidden'); return; }
+        availMsg.className = 'text-[11px] font-mono mt-1 text-slate-500';
+        availMsg.textContent = 'Checking ' + val + '.sentiniel.online...';
+        availMsg.classList.remove('hidden');
+        availTimer = setTimeout(async () => {
+          try {
+            const base = await resolveFastestBackend();
+            const r = await fetch(base.replace(/\/$/, '') + '/api/collab/check-subdomain?subdomain=' + encodeURIComponent(val));
+            const d = await r.json();
+            subAvailable = Boolean(d.available);
+            if (d.available) {
+              availMsg.className = 'text-[11px] font-mono mt-1 text-emerald-700 font-semibold';
+              availMsg.textContent = '✓ Confirmed Available: ' + val + '.sentiniel.online';
+            } else {
+              availMsg.className = 'text-[11px] font-mono mt-1 text-red-600 font-semibold';
+              availMsg.textContent = '✕ Already taken! Try another name.';
+            }
+          } catch { availMsg.classList.add('hidden'); }
+        }, 350);
+      };
+
+      const claimModal = document.getElementById('claim-modal');
+      const claimForm = document.getElementById('claim-form');
+      const claimSuccess = document.getElementById('claim-success');
+      const errBox = document.getElementById('f-error');
+      const refParam = new URLSearchParams(window.location.search).get('ref') || '';
+      if (refParam) document.getElementById('f-code').value = refParam.trim().toUpperCase();
+      document.getElementById('open-claim-modal').onclick = () => {
+        claimForm.classList.remove('hidden'); claimSuccess.classList.add('hidden'); errBox.classList.add('hidden'); claimModal.classList.remove('hidden');
+      };
+      document.getElementById('close-claim-modal').onclick = () => claimModal.classList.add('hidden');
+      document.getElementById('go-manage-after-claim').onclick = () => { claimModal.classList.add('hidden'); switchPage('manage'); loadStats(); };
+
       claimForm.onsubmit = async (e) => {
         e.preventDefault(); errBox.classList.add('hidden');
+        if (!subAvailable) { errBox.textContent = 'That subdomain is already taken. Choose another one.'; errBox.classList.remove('hidden'); return; }
         const btn = document.getElementById('f-submit'); btn.disabled = true; btn.textContent = 'Claiming...';
         try {
           const base = await resolveFastestBackend();
@@ -282,7 +435,7 @@
               email: document.getElementById('f-email').value.trim(),
               socialUrl: document.getElementById('f-social').value.trim(),
               phone: document.getElementById('f-phone').value.trim(),
-              subdomain: document.getElementById('f-sub').value.trim().toLowerCase(),
+              subdomain: fSub.value.trim().toLowerCase(),
               partnerCode: document.getElementById('f-code').value.trim().toUpperCase(),
             }),
           });
@@ -297,6 +450,58 @@
         } catch (err) {
           errBox.textContent = err.message || 'Network error.'; errBox.classList.remove('hidden');
         } finally { btn.disabled = false; btn.textContent = 'Claim Domain'; }
+      };
+
+      async function loadStats() {
+        const sub = document.getElementById('m-sub').value.trim().toLowerCase();
+        const key = document.getElementById('m-key').value.trim().toUpperCase();
+        if (!sub || !key) return;
+        try {
+          const base = await resolveFastestBackend();
+          const res = await fetch(base.replace(/\/$/, '') + '/api/collab/stats?subdomain=' + encodeURIComponent(sub) + '&partnerKey=' + encodeURIComponent(key));
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Could not load stats');
+          const s = data.stats;
+          document.getElementById('st-views').textContent = s.views ?? 0;
+          document.getElementById('st-refs').textContent = s.referredCount ?? 0;
+          document.getElementById('st-status').textContent = s.status || 'LIVE';
+          document.getElementById('st-sub-url').textContent = s.subdomainUrl;
+          document.getElementById('st-sub-open').href = s.subdomainUrl;
+          document.getElementById('st-inv-url').textContent = s.inviteUrl;
+          document.getElementById('m-net').value = s.adNetwork || 'Adsterra';
+          document.getElementById('m-banner').value = s.bannerAdUrl || '';
+          document.getElementById('m-native').value = s.nativeAdUrl || '';
+          document.getElementById('m-socialbar').value = s.socialBarAdUrl || '';
+          document.getElementById('m-popunder').value = s.popunderAdUrl || '';
+          document.getElementById('m-meta').value = s.verificationMeta || '';
+          document.getElementById('stats-panel').classList.remove('hidden');
+          if (s.preSetupRequested) {
+            const pm = document.getElementById('presetup-msg');
+            pm.textContent = s.preSetupStatus === 'READY'
+              ? 'Pre-Setup Ready! Email: ' + (s.managedEmail || '—') + ' • Adsterra ID: ' + (s.managedAdsterraId || '—')
+              : 'Request forwarded! Your configuration (Email, Adsterra ID, app & ads) will be configured under 24 hours — please come back after 24 hours!';
+            pm.classList.remove('hidden');
+          }
+        } catch (err) { alert(err.message); }
+      }
+      document.getElementById('load-stats-btn').onclick = loadStats;
+
+      document.getElementById('req-presetup-btn').onclick = async () => {
+        const sub = document.getElementById('m-sub').value.trim().toLowerCase();
+        const key = document.getElementById('m-key').value.trim().toUpperCase();
+        if (!sub || !key) return alert('Enter your Subdomain and Partner Key first.');
+        try {
+          const base = await resolveFastestBackend();
+          const res = await fetch(base.replace(/\/$/, '') + '/api/collab/request-presetup', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subdomain: sub, partnerKey: key }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Failed');
+          const pm = document.getElementById('presetup-msg');
+          pm.textContent = 'Request forwarded! Your Email, Adsterra ID, app & ads configuration will be set up within 24 hours — please come back after 24 hours!';
+          pm.classList.remove('hidden');
+        } catch (err) { alert(err.message); }
       };
 
       document.getElementById('manage-form').onsubmit = async (e) => {
@@ -323,10 +528,80 @@
           mMsg.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800';
           mMsg.textContent = 'Saved all ad formats for ' + data.collab.subdomain + '.sentiniel.online!';
           mMsg.classList.remove('hidden');
+          loadStats();
         } catch (err) {
           mMsg.className = 'p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700';
           mMsg.textContent = err.message || 'Network error.'; mMsg.classList.remove('hidden');
         } finally { btn.disabled = false; btn.textContent = 'Save Ad Configuration'; }
+      };
+
+      // Partner Sign In / Sign Up
+      let authMode = 'login';
+      const authModal = document.getElementById('auth-modal');
+      document.getElementById('nav-auth').onclick = () => authModal.classList.remove('hidden');
+      document.getElementById('close-auth-modal').onclick = () => authModal.classList.add('hidden');
+      document.getElementById('auth-tab-login').onclick = () => {
+        authMode = 'login';
+        document.getElementById('a-name').classList.add('hidden');
+        document.getElementById('a-submit').textContent = 'Log In';
+        document.getElementById('auth-tab-login').className = 'py-2 rounded-xl bg-emerald-600 text-white font-semibold cursor-pointer';
+        document.getElementById('auth-tab-reg').className = 'py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold cursor-pointer';
+      };
+      document.getElementById('auth-tab-reg').onclick = () => {
+        authMode = 'register';
+        document.getElementById('a-name').classList.remove('hidden');
+        document.getElementById('a-submit').textContent = 'Create Partner Account';
+        document.getElementById('auth-tab-reg').className = 'py-2 rounded-xl bg-emerald-600 text-white font-semibold cursor-pointer';
+        document.getElementById('auth-tab-login').className = 'py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold cursor-pointer';
+      };
+
+      function applyAccountSession(account, domains) {
+        localStorage.setItem('sentinel_info_session_v1', JSON.stringify({ account, domains }));
+        document.getElementById('nav-auth').textContent = account.name + ' (' + account.email + ')';
+        document.getElementById('acc-email-label').textContent = account.email;
+        const list = document.getElementById('acc-domains-list');
+        if (domains && domains.length) {
+          list.innerHTML = domains.map((d) =>
+            '<button type="button" onclick="selectSavedDomain(\'' + d.subdomain + '\',\'' + d.partnerKey + '\')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-xs font-mono font-semibold text-emerald-800 cursor-pointer">' + d.subdomain + '.sentiniel.online (' + d.partnerKey + ')</button>'
+          ).join('');
+          document.getElementById('account-domains-box').classList.remove('hidden');
+          document.getElementById('m-sub').value = domains[0].subdomain;
+          document.getElementById('m-key').value = domains[0].partnerKey;
+          loadStats();
+        }
+      }
+      window.selectSavedDomain = (sub, key) => {
+        document.getElementById('m-sub').value = sub;
+        document.getElementById('m-key').value = key;
+        loadStats();
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem('sentinel_info_session_v1') || 'null');
+        if (saved?.account) applyAccountSession(saved.account, saved.domains || []);
+      } catch {}
+
+      document.getElementById('auth-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const aErr = document.getElementById('a-err'); aErr.classList.add('hidden');
+        try {
+          const base = await resolveFastestBackend();
+          const res = await fetch(base.replace(/\/$/, '') + '/api/collab/account', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              mode: authMode,
+              name: document.getElementById('a-name').value.trim(),
+              email: document.getElementById('a-email').value.trim(),
+              password: document.getElementById('a-pass').value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Auth failed');
+          applyAccountSession(data.account, data.domains || []);
+          authModal.classList.add('hidden');
+          switchPage('manage');
+        } catch (err) {
+          aErr.textContent = err.message; aErr.classList.remove('hidden');
+        }
       };
     </script>
   </body>
