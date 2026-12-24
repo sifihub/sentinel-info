@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentinel Partner Collab — sentiniel.info</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+    <div class="max-w-5xl mx-auto px-4 py-10 space-y-6">
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-slate-50 border border-emerald-500/30 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-600/30 text-[11px] font-mono font-semibold text-emerald-700">
+            SENTINEL PARTNER SUBDOMAIN PROGRAM · SENTINIEL.INFO
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Get Your Own Monetized Sentinel Subdomain
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Claim a custom subdomain like <span class="font-mono font-semibold text-emerald-700">hello.sentiniel.online</span>.
+            Your subdomain runs the full Sentinel network automatically — just connect your <strong>Adsterra</strong>,
+            <strong>Monetag</strong>, <strong>HilltopAds</strong>, or <strong>AdSense</strong> tag and start earning.
+            You can update your ad codes anytime from the client portal!
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="open-collab-btn" type="button" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm cursor-pointer">
+              Collab / Claim Subdomain
+            </button>
+            <button id="open-manage-btn" type="button" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-sm font-semibold cursor-pointer">
+              Manage My Subdomain Ads
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900">1. Instant Subdomain</h3>
+          <p class="text-xs text-slate-600">Pick your own <span class="font-mono">name.sentiniel.online</span> — no hosting or coding needed.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900">2. Any Ad Network</h3>
+          <p class="text-xs text-slate-600">Supports Adsterra, Monetag, HilltopAds, AdSense &amp; verification meta tags.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900">3. Non-Irritable Placement</h3>
+          <p class="text-xs text-slate-600">Clean upside banner &amp; footer slot plus weighted Partner Code revenue sharing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="collab-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+      <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <h3 id="modal-title" class="text-base font-bold text-slate-900">Claim Subdomain</h3>
+          <button id="close-collab-btn" type="button" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">✕</button>
+        </div>
+
+        <div id="collab-success" class="hidden p-6 text-center space-y-3">
+          <div class="text-emerald-600 text-2xl font-bold">✓</div>
+          <h4 class="text-base font-bold text-slate-900">Subdomain Registered!</h4>
+          <p class="text-xs text-slate-600">Your URL: <span id="res-url" class="font-mono font-bold text-emerald-700"></span></p>
+          <p class="text-xs text-slate-600">Your Partner Key (save this to edit ads): <span id="res-key" class="font-mono font-bold text-slate-900"></span></p>
+          <p class="text-xs text-slate-600">Your Shareable Partner Code: <span id="res-code" class="font-mono font-bold text-sky-700"></span></p>
+          <button id="done-collab-btn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold cursor-pointer">Done</button>
+        </div>
+
+        <form id="collab-form" class="p-5 space-y-3">
+          <input id="f-name" type="text" required placeholder="Full Name *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="f-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="f-social" type="url" required placeholder="Social Media Profile URL *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="f-phone" type="tel" required placeholder="Mobile Number *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <div class="flex items-center gap-1.5">
+            <input id="f-sub" type="text" required placeholder="Desired Subdomain (e.g. hello) *" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono lowercase" />
+            <span class="text-xs font-mono text-slate-500">.sentiniel.online</span>
+          </div>
+          <input id="f-code" type="text" placeholder="Partner Code (Optional, e.g. PRT-HELLO)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono uppercase" />
+          <select id="f-net" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+            <option value="Adsterra">Adsterra</option>
+            <option value="Monetag">Monetag</option>
+            <option value="HilltopAds">HilltopAds</option>
+            <option value="AdSense">Google AdSense</option>
+            <option value="Other">Other Ad Network</option>
+          </select>
+          <input id="f-script" type="url" placeholder="Ad Script URL (Optional — can add later)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono" />
+          <input id="f-meta" type="text" placeholder="Verification <meta> tag (Optional)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+          <div id="f-error" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
+          <button id="f-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">Claim Subdomain</button>
+        </form>
+
+        <form id="manage-form" class="hidden p-5 space-y-3">
+          <input id="m-sub" type="text" required placeholder="Your Subdomain (e.g. hello)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono lowercase" />
+          <input id="m-key" type="text" required placeholder="Partner Key (e.g. PK-XXXXXXXX)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono uppercase" />
+          <select id="m-net" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+            <option value="Adsterra">Adsterra</option>
+            <option value="Monetag">Monetag</option>
+            <option value="HilltopAds">HilltopAds</option>
+            <option value="AdSense">Google AdSense</option>
+            <option value="Other">Other Ad Network</option>
+          </select>
+          <input id="m-script" type="url" required placeholder="Ad Script URL (https://...)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono" />
+          <input id="m-meta" type="text" placeholder="Verification <meta> tag (Optional)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+          <div id="m-msg" class="hidden p-2.5 rounded-xl text-xs"></div>
+          <button id="m-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">Save &amp; Update Live Ads</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById('collab-modal');
+      const collabForm = document.getElementById('collab-form');
+      const manageForm = document.getElementById('manage-form');
+      const successBox = document.getElementById('collab-success');
+      const errBox = document.getElementById('f-error');
+      const mMsg = document.getElementById('m-msg');
+      const refParam = new URLSearchParams(window.location.search).get('ref') || '';
+      if (refParam) document.getElementById('f-code').value = refParam.trim().toUpperCase();
+
+      document.getElementById('open-collab-btn').onclick = () => {
+        document.getElementById('modal-title').textContent = 'Claim Subdomain (*.sentiniel.online)';
+        collabForm.classList.remove('hidden'); manageForm.classList.add('hidden'); successBox.classList.add('hidden'); errBox.classList.add('hidden'); modal.classList.remove('hidden');
+      };
+      document.getElementById('open-manage-btn').onclick = () => {
+        document.getElementById('modal-title').textContent = 'Manage My Subdomain Ads';
+        manageForm.classList.remove('hidden'); collabForm.classList.add('hidden'); successBox.classList.add('hidden'); mMsg.classList.add('hidden'); modal.classList.remove('hidden');
+      };
+      document.getElementById('close-collab-btn').onclick = () => modal.classList.add('hidden');
+      document.getElementById('done-collab-btn').onclick = () => modal.classList.add('hidden');
+
+      async function resolveFastestBackend() {
+        const res = await fetch('https://pocomon9.github.io/sentinel/api-endpoint.json?t=' + Date.now(), { cache: 'no-store' });
+        const d = await res.json();
+        const urls = new Set();
+        if (d.endpoints) Object.values(d.endpoints).forEach((v) => urls.add(typeof v === 'string' ? v : v.apiUrl));
+        if (d.apiUrl) urls.add(d.apiUrl);
+        const list = Array.from(urls).filter(Boolean);
+        if (list.length <= 1) return list[0] || '';
+        try {
+          return await Promise.any(list.map(async (b) => {
+            const c = new AbortController(); setTimeout(() => c.abort(), 4000);
+            const r = await fetch(b.replace(/\/$/, '') + '/api/health', { cache: 'no-store', signal: c.signal });
+            if (!r.ok) throw new Error();
+            return b;
+          }));
+        } catch { return list[0]; }
+      }
+
+      collabForm.onsubmit = async (e) => {
+        e.preventDefault(); errBox.classList.add('hidden');
+        const btn = document.getElementById('f-submit'); btn.disabled = true; btn.textContent = 'Submitting...';
+        try {
+          const base = await resolveFastestBackend();
+          const res = await fetch(base.replace(/\/$/, '') + '/api/collab', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: document.getElementById('f-name').value.trim(),
+              email: document.getElementById('f-email').value.trim(),
+              socialUrl: document.getElementById('f-social').value.trim(),
+              phone: document.getElementById('f-phone').value.trim(),
+              subdomain: document.getElementById('f-sub').value.trim().toLowerCase(),
+              partnerCode: document.getElementById('f-code').value.trim().toUpperCase(),
+              adNetwork: document.getElementById('f-net').value,
+              adScriptUrl: document.getElementById('f-script').value.trim(),
+              verificationMeta: document.getElementById('f-meta').value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Submission failed.');
+          document.getElementById('res-url').textContent = data.subdomainUrl || ('https://' + data.collab.subdomain + '.sentiniel.online');
+          document.getElementById('res-key').textContent = data.collab.partnerKey || '';
+          document.getElementById('res-code').textContent = data.collab.assignedPartnerCode || '';
+          collabForm.reset(); collabForm.classList.add('hidden'); successBox.classList.remove('hidden');
+        } catch (err) {
+          errBox.textContent = err.message || 'Network error.'; errBox.classList.remove('hidden');
+        } finally { btn.disabled = false; btn.textContent = 'Claim Subdomain'; }
+      };
+
+      manageForm.onsubmit = async (e) => {
+        e.preventDefault(); mMsg.classList.add('hidden');
+        const btn = document.getElementById('m-submit'); btn.disabled = true; btn.textContent = 'Updating...';
+        try {
+          const base = await resolveFastestBackend();
+          const res = await fetch(base.replace(/\/$/, '') + '/api/collab/update-ads', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              subdomain: document.getElementById('m-sub').value.trim().toLowerCase(),
+              partnerKey: document.getElementById('m-key').value.trim().toUpperCase(),
+              adNetwork: document.getElementById('m-net').value,
+              adScriptUrl: document.getElementById('m-script').value.trim(),
+              verificationMeta: document.getElementById('m-meta').value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Update failed.');
+          mMsg.className = 'p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800';
+          mMsg.textContent = 'Ads updated for ' + data.collab.subdomain + '.sentiniel.online!';
+          mMsg.classList.remove('hidden');
+        } catch (err) {
+          mMsg.className = 'p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700';
+          mMsg.textContent = err.message || 'Network error.'; mMsg.classList.remove('hidden');
+        } finally { btn.disabled = false; btn.textContent = 'Save & Update Live Ads'; }
+      };
+    </script>
+  </body>
+</html>
