@@ -20,6 +20,9 @@
           <button id="nav-claim" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">
             Partner Collab
           </button>
+          <button id="nav-dashboard" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+            My Dashboard
+          </button>
           <button id="nav-manage" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
             Manage My Domain
           </button>
@@ -101,6 +104,53 @@
             <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
               <div class="font-bold text-emerald-900">3. Direct Withdrawal Control</div>
               <p class="text-slate-700">Track live views &amp; referrals in <strong>Manage My Domain</strong> and withdraw your earnings directly from your own Adsterra / Ad Network dashboard.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 1.5: PARTNER DASHBOARD TRACKERS & SHAREABLE REVENUE LINKS -->
+      <section id="view-dashboard" class="hidden space-y-6">
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Partner Revenue &amp; Domain Dashboard</h2>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Track live views, referrals, and copy your shareable revenue-generating links.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="dash-refresh-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+                Refresh Trackers
+              </button>
+              <button id="dash-claim-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+                + New Domain
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div id="dash-total-domains" class="text-2xl font-bold font-mono text-slate-900">0</div>
+              <div class="text-[11px] font-semibold text-slate-500">MY DOMAINS</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div id="dash-total-views" class="text-2xl font-bold font-mono text-emerald-700">0</div>
+              <div class="text-[11px] font-semibold text-slate-500">TOTAL VIEWS</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div id="dash-total-refs" class="text-2xl font-bold font-mono text-sky-700">0</div>
+              <div class="text-[11px] font-semibold text-slate-500">REFERRED CREATORS</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div id="dash-live-count" class="text-2xl font-bold font-mono text-violet-700">0</div>
+              <div class="text-[11px] font-semibold text-slate-500">ACTIVE / MONETIZED</div>
+            </div>
+          </div>
+
+          <div id="dash-domains-container" class="space-y-4">
+            <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">
+              Sign in or claim a domain to see your live trackers and shareable revenue links here.
             </div>
           </div>
         </div>
@@ -345,23 +395,50 @@
       }
 
       const viewClaim = document.getElementById('view-claim');
+      const viewDash = document.getElementById('view-dashboard');
       const viewManage = document.getElementById('view-manage');
       const navClaim = document.getElementById('nav-claim');
+      const navDash = document.getElementById('nav-dashboard');
       const navManage = document.getElementById('nav-manage');
       function switchPage(page) {
+        viewClaim.classList.add('hidden');
+        viewDash.classList.add('hidden');
+        viewManage.classList.add('hidden');
+        navClaim.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
+        navDash.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
+        navManage.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
         if (page === 'manage') {
-          viewClaim.classList.add('hidden'); viewManage.classList.remove('hidden');
+          viewManage.classList.remove('hidden');
           navManage.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
-          navClaim.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
+        } else if (page === 'dashboard') {
+          viewDash.classList.remove('hidden');
+          navDash.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
         } else {
-          viewManage.classList.add('hidden'); viewClaim.classList.remove('hidden');
+          viewClaim.classList.remove('hidden');
           navClaim.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
-          navManage.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
         }
       }
+      let currentSession = null;
+      let pendingAction = null;
+
+      function requireLogin(action) {
+        if (currentSession && currentSession.account) return true;
+        pendingAction = action;
+        authModal.classList.remove('hidden');
+        return false;
+      }
+
       navClaim.onclick = () => switchPage('claim');
-      navManage.onclick = () => switchPage('manage');
-      document.getElementById('jump-manage-btn').onclick = () => switchPage('manage');
+      navDash.onclick = () => { if (requireLogin('dashboard')) { switchPage('dashboard'); refreshDashboard(); } };
+      navManage.onclick = () => { if (requireLogin('manage')) switchPage('manage'); };
+      document.getElementById('jump-manage-btn').onclick = () => { if (requireLogin('manage')) switchPage('manage'); };
+      document.getElementById('dash-claim-btn').onclick = () => {
+        if (!requireLogin('claim')) return;
+        document.getElementById('f-name').value = currentSession.account.name || '';
+        document.getElementById('f-email').value = currentSession.account.email || '';
+        claimForm.classList.remove('hidden'); claimSuccess.classList.add('hidden'); errBox.classList.add('hidden'); claimModal.classList.remove('hidden');
+      };
+      document.getElementById('dash-refresh-btn').onclick = () => refreshDashboard();
 
       async function resolveFastestBackend() {
         const res = await fetch('https://pocomon9.github.io/sentinel/api-endpoint.json?t=' + Date.now(), { cache: 'no-store' });
@@ -417,6 +494,9 @@
       const refParam = new URLSearchParams(window.location.search).get('ref') || '';
       if (refParam) document.getElementById('f-code').value = refParam.trim().toUpperCase();
       document.getElementById('open-claim-modal').onclick = () => {
+        if (!requireLogin('claim')) return;
+        document.getElementById('f-name').value = currentSession.account.name || '';
+        document.getElementById('f-email').value = currentSession.account.email || '';
         claimForm.classList.remove('hidden'); claimSuccess.classList.add('hidden'); errBox.classList.add('hidden'); claimModal.classList.remove('hidden');
       };
       document.getElementById('close-claim-modal').onclick = () => claimModal.classList.add('hidden');
@@ -446,6 +526,13 @@
           document.getElementById('res-code').textContent = data.collab.assignedPartnerCode || '';
           document.getElementById('m-sub').value = data.collab.subdomain || '';
           document.getElementById('m-key').value = data.collab.partnerKey || '';
+          try {
+            const saved = JSON.parse(localStorage.getItem('sentinel_info_session_v1') || '{}');
+            const domains = Array.isArray(saved.domains) ? saved.domains : [];
+            domains.unshift(data.collab);
+            localStorage.setItem('sentinel_info_session_v1', JSON.stringify({ account: saved.account || { name: data.collab.name, email: data.collab.email }, domains }));
+            refreshDashboard();
+          } catch {}
           claimForm.reset(); claimForm.classList.add('hidden'); claimSuccess.classList.remove('hidden');
         } catch (err) {
           errBox.textContent = err.message || 'Network error.'; errBox.classList.remove('hidden');
@@ -555,9 +642,79 @@
         document.getElementById('auth-tab-login').className = 'py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold cursor-pointer';
       };
 
+      async function refreshDashboard() {
+        const container = document.getElementById('dash-domains-container');
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('sentinel_info_session_v1') || '{}'); } catch {}
+        const domains = Array.isArray(saved.domains) ? saved.domains : [];
+        if (!domains.length) {
+          container.innerHTML = '<div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">Sign in or claim a domain to see your live trackers and shareable revenue links here.</div>';
+          return;
+        }
+        let base = '';
+        try { base = await resolveFastestBackend(); } catch {}
+        const enriched = await Promise.all(domains.map(async (d) => {
+          if (base && d.subdomain && d.partnerKey) {
+            try {
+              const r = await fetch(base.replace(/\/$/, '') + '/api/collab/stats?subdomain=' + encodeURIComponent(d.subdomain) + '&partnerKey=' + encodeURIComponent(d.partnerKey));
+              const j = await r.json();
+              if (r.ok && j.ok) return { ...d, ...j.stats };
+            } catch {}
+          }
+          return d;
+        }));
+        let totViews = 0, totRefs = 0, liveCnt = 0;
+        enriched.forEach((d) => {
+          totViews += Number(d.views || 0);
+          totRefs += Number(d.referredCount || 0);
+          if (d.status === 'PUBLISHED' || d.status === 'LIVE') liveCnt++;
+        });
+        document.getElementById('dash-total-domains').textContent = enriched.length;
+        document.getElementById('dash-total-views').textContent = totViews;
+        document.getElementById('dash-total-refs').textContent = totRefs;
+        document.getElementById('dash-live-count').textContent = liveCnt;
+        container.innerHTML = enriched.map((d) => {
+          const shareUrl = 'https://' + d.subdomain + '.sentiniel.online';
+          const code = d.assignedPartnerCode || ('PRT-' + String(d.subdomain || '').toUpperCase());
+          const invUrl = 'https://sentiniel.info/?ref=' + code;
+          return `
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-base font-bold text-slate-900 font-mono">${d.subdomain}.sentiniel.online</div>
+                  <div class="text-[11px] text-slate-500">Key: <span class="font-mono font-semibold text-slate-700">${d.partnerKey || ''}</span> • Network: <strong>${d.adNetwork || 'Adsterra'}</strong></div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-mono font-semibold">${d.views || 0} Views</span>
+                  <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-mono font-semibold">${d.referredCount || 0} Referrals</span>
+                  <button type="button" onclick="selectSavedDomain('${d.subdomain}','${d.partnerKey}'); switchPage('manage');" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">Manage Ads →</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold text-emerald-700 uppercase">Shareable Revenue Link</div>
+                    <div class="font-mono text-slate-900 truncate">${shareUrl}</div>
+                  </div>
+                  <button type="button" onclick="navigator.clipboard?.writeText('${shareUrl}'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1400);" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold shrink-0 cursor-pointer">Copy</button>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold text-slate-500 uppercase">Partner Referral Invite Link</div>
+                    <div class="font-mono text-slate-900 truncate">${invUrl}</div>
+                  </div>
+                  <button type="button" onclick="navigator.clipboard?.writeText('${invUrl}'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1400);" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold shrink-0 cursor-pointer">Copy</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
       function applyAccountSession(account, domains) {
+        currentSession = { account, domains };
         localStorage.setItem('sentinel_info_session_v1', JSON.stringify({ account, domains }));
-        document.getElementById('nav-auth').textContent = account.name + ' (' + account.email + ')';
+        document.getElementById('nav-auth').textContent = account.name + ' (Sign Out)';
         document.getElementById('acc-email-label').textContent = account.email;
         const list = document.getElementById('acc-domains-list');
         if (domains && domains.length) {
@@ -569,7 +726,20 @@
           document.getElementById('m-key').value = domains[0].partnerKey;
           loadStats();
         }
+        refreshDashboard();
       }
+      document.getElementById('nav-auth').onclick = () => {
+        if (currentSession) {
+          currentSession = null;
+          localStorage.removeItem('sentinel_info_session_v1');
+          document.getElementById('nav-auth').textContent = 'Sign In / Sign Up';
+          document.getElementById('account-domains-box').classList.add('hidden');
+          document.getElementById('stats-panel').classList.add('hidden');
+          switchPage('claim');
+        } else {
+          authModal.classList.remove('hidden');
+        }
+      };
       window.selectSavedDomain = (sub, key) => {
         document.getElementById('m-sub').value = sub;
         document.getElementById('m-key').value = key;
@@ -598,7 +768,17 @@
           if (!res.ok || !data.ok) throw new Error(data.error || 'Auth failed');
           applyAccountSession(data.account, data.domains || []);
           authModal.classList.add('hidden');
-          switchPage('manage');
+          const act = pendingAction;
+          pendingAction = null;
+          if (act === 'claim') {
+            document.getElementById('f-name').value = data.account.name || '';
+            document.getElementById('f-email').value = data.account.email || '';
+            claimForm.classList.remove('hidden'); claimSuccess.classList.add('hidden'); errBox.classList.add('hidden'); claimModal.classList.remove('hidden');
+          } else if (act === 'manage') {
+            switchPage('manage');
+          } else {
+            switchPage('dashboard');
+          }
         } catch (err) {
           aErr.textContent = err.message; aErr.classList.remove('hidden');
         }
