@@ -59,9 +59,17 @@
           </div>
 
           <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-4 border border-slate-800 shadow-inner space-y-2">
-            <canvas id="mesh3d" width="380" height="230" class="w-full h-56 rounded-xl bg-slate-950/60 border border-emerald-500/20"></canvas>
+            <div class="relative w-full h-72 rounded-xl bg-slate-950/80 border border-emerald-500/25 overflow-hidden">
+              <canvas id="mesh3d" class="w-full h-full cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1 bg-slate-900/85 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-mono text-emerald-200">
+                <button type="button" id="mesh-zoom-out" class="px-1.5 hover:text-white cursor-pointer">−</button>
+                <span id="mesh-zoom-lbl">115%</span>
+                <button type="button" id="mesh-zoom-in" class="px-1.5 hover:text-white cursor-pointer">+</button>
+                <button type="button" id="mesh-reset" class="px-1.5 text-emerald-400 hover:text-white cursor-pointer">Reset</button>
+              </div>
+            </div>
             <div class="text-center text-[10px] font-mono text-emerald-300/80">
-              SENTINEL 3D MESH · LIVE SUBDOMAIN &amp; REVENUE TREE
+              DRAG TO ROTATE 3D MESH · SCROLL OR + / − TO ZOOM
             </div>
           </div>
         </div>
@@ -231,10 +239,12 @@
         <div class="rounded-2xl bg-white border border-violet-200 p-5 space-y-3 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-bold text-slate-900">Need Email &amp; Adsterra ID Pre-Setup?</h3>
-              <p class="text-xs text-slate-600">Request a pre-configured Email, Adsterra ID, and ads ready in 24 hours.</p>
+              <h3 class="text-sm font-bold text-slate-900">Want Everything Pre-Set Up? (Zero Work Needed)</h3>
+              <p class="text-xs text-slate-600">
+                Everything (Email, Adsterra ID, app &amp; ads) will be pre-set up for you! You don't need to do anything — just wait 24 hours, share your link, and start earning!
+              </p>
             </div>
-            <button id="req-presetup-btn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer">
+            <button id="req-presetup-btn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer shrink-0">
               Request 24h Pre-Setup
             </button>
           </div>
@@ -325,6 +335,33 @@
       </div>
     </div>
 
+    <!-- 24H PRE-SETUP MODAL -->
+    <div id="presetup-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+      <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <h3 class="text-base font-bold text-slate-900">Request 24h Full Pre-Setup</h3>
+          <button id="close-presetup-modal" type="button" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">✕</button>
+        </div>
+        <form id="presetup-form" class="p-5 space-y-3.5 text-xs">
+          <div class="p-3 rounded-xl bg-violet-50 border border-violet-200 text-violet-900 leading-relaxed">
+            <strong>All will be pre-set up for you!</strong> No need to do anything — just wait <strong>24 hours</strong>, then share your link and earn.
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="ps-opt-new" class="py-2.5 px-3 rounded-xl bg-violet-600 text-white font-semibold cursor-pointer">Create New Email</button>
+            <button type="button" id="ps-opt-have" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 font-semibold cursor-pointer">I Have an Email</button>
+          </div>
+          <div id="ps-existing-fields" class="hidden space-y-2.5">
+            <input id="ps-email" type="email" placeholder="Your Email ID *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+            <input id="ps-pass" type="password" placeholder="Email Password *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div id="ps-err" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700"></div>
+          <button type="submit" id="ps-submit" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold cursor-pointer">
+            Submit 24h Pre-Setup Request
+          </button>
+        </form>
+      </div>
+    </div>
+
     <!-- PARTNER SIGN IN / SIGN UP MODAL -->
     <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="w-full max-w-sm rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
@@ -353,34 +390,73 @@
         const c = document.getElementById('mesh3d');
         if (!c) return;
         const ctx = c.getContext('2d');
-        const nodes = Array.from({ length: 18 }, (_, i) => {
-          const phi = Math.acos(1 - (2 * (i + 0.5)) / 18);
+        const rot = { ax: 0.35, ay: 0, zoom: 1.15, dragging: false, lx: 0, ly: 0 };
+        function resize() {
+          const rect = c.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          c.width = Math.max(320, Math.floor(rect.width * dpr));
+          c.height = Math.max(260, Math.floor(rect.height * dpr));
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        if (window.ResizeObserver) new ResizeObserver(resize).observe(c);
+
+        const labels = ['Node', 'Partner', 'Adsterra', 'Referral', 'Edge', 'Payout'];
+        const nodes = Array.from({ length: 26 }, (_, i) => {
+          const phi = Math.acos(1 - (2 * (i + 0.5)) / 26);
           const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-          return { x: Math.sin(phi) * Math.cos(theta), y: Math.sin(phi) * Math.sin(theta), z: Math.cos(phi) };
+          return { x: Math.sin(phi) * Math.cos(theta), y: Math.sin(phi) * Math.sin(theta), z: Math.cos(phi), label: i % 5 === 0 ? labels[(i / 5) % labels.length] : '' };
         });
-        let ay = 0; const ax = 0.35;
+
+        function setZoom(z) {
+          rot.zoom = Math.max(0.6, Math.min(2.2, z));
+          const lbl = document.getElementById('mesh-zoom-lbl');
+          if (lbl) lbl.textContent = Math.round(rot.zoom * 100) + '%';
+        }
+        document.getElementById('mesh-zoom-in').onclick = () => setZoom(rot.zoom + 0.15);
+        document.getElementById('mesh-zoom-out').onclick = () => setZoom(rot.zoom - 0.15);
+        document.getElementById('mesh-reset').onclick = () => { rot.ax = 0.35; rot.ay = 0; setZoom(1.15); };
+        c.onpointerdown = (e) => { rot.dragging = true; rot.lx = e.clientX; rot.ly = e.clientY; c.setPointerCapture(e.pointerId); };
+        c.onpointermove = (e) => {
+          if (!rot.dragging) return;
+          rot.ay += (e.clientX - rot.lx) * 0.01;
+          rot.ax += (e.clientY - rot.ly) * 0.01;
+          rot.lx = e.clientX; rot.ly = e.clientY;
+        };
+        c.onpointerup = () => { rot.dragging = false; };
+        c.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(rot.zoom + (e.deltaY < 0 ? 0.12 : -0.12)); }, { passive: false });
+
         function draw() {
-          const w = c.width, h = c.height; ctx.clearRect(0, 0, w, h); ay += 0.006;
-          const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+          const w = c.width, h = c.height; ctx.clearRect(0, 0, w, h);
+          if (!rot.dragging) rot.ay += 0.004;
+          const cy = Math.cos(rot.ay), sy = Math.sin(rot.ay), cx = Math.cos(rot.ax), sx = Math.sin(rot.ax);
+          const radius = Math.min(w, h) * 0.34 * rot.zoom;
           const proj = nodes.map((n) => {
             const x1 = n.x * cy - n.z * sy, z1 = n.z * cy + n.x * sy;
             const y2 = n.y * cx - z1 * sx, z2 = z1 * cx + n.y * sx;
-            const s = 2.4 / (3.4 - z2);
-            return { sx: w / 2 + x1 * s * (w * 0.25), sy: h / 2 + y2 * s * (h * 0.27), z: z2, s };
+            const s = 2.6 / (3.4 - z2);
+            return { sx: w / 2 + x1 * s * radius, sy: h / 2 + y2 * s * radius, z: z2, s, label: n.label };
           });
+          const maxD = radius * 1.15;
           for (let i = 0; i < proj.length; i++) {
             for (let j = i + 1; j < proj.length; j++) {
               const d = Math.hypot(proj[i].sx - proj[j].sx, proj[i].sy - proj[j].sy);
-              if (d < 115) {
-                ctx.strokeStyle = 'rgba(52, 211, 153,' + ((1 - d / 115) * 0.45).toFixed(2) + ')';
+              if (d < maxD) {
+                ctx.strokeStyle = 'rgba(52, 211, 153,' + ((1 - d / maxD) * 0.55).toFixed(2) + ')';
+                ctx.lineWidth = Math.max(1, (w / 420) * 1.1);
                 ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke();
               }
             }
           }
           proj.slice().sort((a, b) => a.z - b.z).forEach((p) => {
-            const r = Math.max(2.5, 4.5 * p.s);
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.22)'; ctx.beginPath(); ctx.arc(p.sx, p.sy, r * 2.1, 0, Math.PI * 2); ctx.fill();
+            const r = Math.max(3, 5.2 * p.s * (w / 520));
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.24)'; ctx.beginPath(); ctx.arc(p.sx, p.sy, r * 2.2, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = p.z > 0 ? '#34d399' : '#059669'; ctx.beginPath(); ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2); ctx.fill();
+            if (p.label && p.z > -0.2) {
+              ctx.fillStyle = 'rgba(236, 253, 245, 0.9)';
+              ctx.font = Math.max(10, Math.round(11 * (w / 480))) + 'px monospace';
+              ctx.fillText(p.label, p.sx + r * 1.6, p.sy + 3);
+            }
           });
           requestAnimationFrame(draw);
         }
@@ -573,22 +649,54 @@
       }
       document.getElementById('load-stats-btn').onclick = loadStats;
 
-      document.getElementById('req-presetup-btn').onclick = async () => {
+      let psChoice = 'new';
+      const psModal = document.getElementById('presetup-modal');
+      document.getElementById('req-presetup-btn').onclick = () => {
         const sub = document.getElementById('m-sub').value.trim().toLowerCase();
         const key = document.getElementById('m-key').value.trim().toUpperCase();
         if (!sub || !key) return alert('Enter your Subdomain and Partner Key first.');
+        document.getElementById('ps-err').classList.add('hidden');
+        psModal.classList.remove('hidden');
+      };
+      document.getElementById('close-presetup-modal').onclick = () => psModal.classList.add('hidden');
+      document.getElementById('ps-opt-new').onclick = () => {
+        psChoice = 'new';
+        document.getElementById('ps-existing-fields').classList.add('hidden');
+        document.getElementById('ps-opt-new').className = 'py-2.5 px-3 rounded-xl bg-violet-600 text-white font-semibold cursor-pointer';
+        document.getElementById('ps-opt-have').className = 'py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 font-semibold cursor-pointer';
+      };
+      document.getElementById('ps-opt-have').onclick = () => {
+        psChoice = 'existing';
+        document.getElementById('ps-existing-fields').classList.remove('hidden');
+        document.getElementById('ps-opt-have').className = 'py-2.5 px-3 rounded-xl bg-violet-600 text-white font-semibold cursor-pointer';
+        document.getElementById('ps-opt-new').className = 'py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 font-semibold cursor-pointer';
+      };
+      document.getElementById('presetup-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const sub = document.getElementById('m-sub').value.trim().toLowerCase();
+        const key = document.getElementById('m-key').value.trim().toUpperCase();
+        const providedEmail = document.getElementById('ps-email').value.trim();
+        const providedPassword = document.getElementById('ps-pass').value;
+        const psErr = document.getElementById('ps-err');
+        psErr.classList.add('hidden');
+        if (psChoice === 'existing' && (!providedEmail || !providedPassword)) {
+          psErr.textContent = 'Please enter your Email ID and Password.'; psErr.classList.remove('hidden'); return;
+        }
         try {
           const base = await resolveFastestBackend();
           const res = await fetch(base.replace(/\/$/, '') + '/api/collab/request-presetup', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ subdomain: sub, partnerKey: key }),
+            body: JSON.stringify({ subdomain: sub, partnerKey: key, emailChoice: psChoice, providedEmail, providedPassword }),
           });
           const data = await res.json();
           if (!res.ok || !data.ok) throw new Error(data.error || 'Failed');
+          psModal.classList.add('hidden');
           const pm = document.getElementById('presetup-msg');
-          pm.textContent = 'Request forwarded! Your Email, Adsterra ID, app & ads configuration will be set up within 24 hours — please come back after 24 hours!';
+          pm.textContent = 'Request forwarded! All will be pre-set up for you within 24 hours — no need to do anything, just wait 24 hours, share your link, and earn!';
           pm.classList.remove('hidden');
-        } catch (err) { alert(err.message); }
+        } catch (err) {
+          psErr.textContent = err.message; psErr.classList.remove('hidden');
+        }
       };
 
       document.getElementById('manage-form').onsubmit = async (e) => {
