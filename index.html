@@ -23,9 +23,6 @@
           <button id="nav-dashboard" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
             My Dashboard
           </button>
-          <button id="nav-manage" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
-            Manage My Domain
-          </button>
           <button id="nav-auth" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
             Sign In / Sign Up
           </button>
@@ -181,15 +178,21 @@
         <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Manage My Domain Dashboard</h2>
-              <p class="text-xs text-slate-600">Load your live views, shareable links, 24h pre-setup status, and ad formats.</p>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="switchPage('dashboard'); refreshDashboard();" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+                  ← Back to My Dashboard
+                </button>
+                <span id="managing-domain-badge" class="hidden px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono font-bold text-emerald-800"></span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900 mt-2">Manage Domain: <span id="managing-domain-title" class="font-mono text-emerald-700">Select a domain</span></h2>
+              <p class="text-xs text-slate-600">Configure ad formats, 24h pre-setup, and track live stats for this domain.</p>
             </div>
             <button id="load-stats-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
-              Load Stats &amp; Links
+              Refresh Stats
             </button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="manual-lookup-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1">
               <span class="text-xs font-semibold text-slate-700">Your Subdomain *</span>
               <input id="m-sub" type="text" required placeholder="hello" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono lowercase" />
@@ -480,17 +483,15 @@
       const viewManage = document.getElementById('view-manage');
       const navClaim = document.getElementById('nav-claim');
       const navDash = document.getElementById('nav-dashboard');
-      const navManage = document.getElementById('nav-manage');
       function switchPage(page) {
         viewClaim.classList.add('hidden');
         viewDash.classList.add('hidden');
         viewManage.classList.add('hidden');
         navClaim.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
         navDash.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
-        navManage.className = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer';
         if (page === 'manage') {
           viewManage.classList.remove('hidden');
-          navManage.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
+          navDash.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
         } else if (page === 'dashboard') {
           viewDash.classList.remove('hidden');
           navDash.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
@@ -511,8 +512,7 @@
 
       navClaim.onclick = () => switchPage('claim');
       navDash.onclick = () => { if (requireLogin('dashboard')) { switchPage('dashboard'); refreshDashboard(); } };
-      navManage.onclick = () => { if (requireLogin('manage')) switchPage('manage'); };
-      document.getElementById('jump-manage-btn').onclick = () => { if (requireLogin('manage')) switchPage('manage'); };
+      document.getElementById('jump-manage-btn').onclick = () => { if (requireLogin('dashboard')) { switchPage('dashboard'); refreshDashboard(); } };
       document.getElementById('dash-claim-btn').onclick = () => {
         if (!requireLogin('claim')) return;
         document.getElementById('f-name').value = currentSession.account.name || '';
@@ -605,7 +605,11 @@
         claimForm.classList.remove('hidden'); claimSuccess.classList.add('hidden'); errBox.classList.add('hidden'); claimModal.classList.remove('hidden');
       };
       document.getElementById('close-claim-modal').onclick = () => claimModal.classList.add('hidden');
-      document.getElementById('go-manage-after-claim').onclick = () => { claimModal.classList.add('hidden'); switchPage('manage'); loadStats(); };
+      document.getElementById('go-manage-after-claim').onclick = () => {
+        claimModal.classList.add('hidden');
+        selectSavedDomain(document.getElementById('m-sub').value.trim().toLowerCase(), document.getElementById('m-key').value.trim().toUpperCase());
+        switchPage('manage');
+      };
 
       claimForm.onsubmit = async (e) => {
         e.preventDefault(); errBox.classList.add('hidden');
@@ -872,9 +876,7 @@
             '<button type="button" onclick="selectSavedDomain(\'' + d.subdomain + '\',\'' + d.partnerKey + '\')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-xs font-mono font-semibold text-emerald-800 cursor-pointer">' + d.subdomain + '.sentiniel.online (' + d.partnerKey + ')</button>'
           ).join('');
           document.getElementById('account-domains-box').classList.remove('hidden');
-          document.getElementById('m-sub').value = domains[0].subdomain;
-          document.getElementById('m-key').value = domains[0].partnerKey;
-          loadStats();
+          selectSavedDomain(domains[0].subdomain, domains[0].partnerKey);
         }
         refreshDashboard();
       }
@@ -893,6 +895,15 @@
       window.selectSavedDomain = (sub, key) => {
         document.getElementById('m-sub').value = sub;
         document.getElementById('m-key').value = key;
+        const titleEl = document.getElementById('managing-domain-title');
+        const badgeEl = document.getElementById('managing-domain-badge');
+        const lookupEl = document.getElementById('manual-lookup-box');
+        if (titleEl) titleEl.textContent = sub + '.sentiniel.online';
+        if (badgeEl) {
+          badgeEl.textContent = 'Key: ' + key;
+          badgeEl.classList.remove('hidden');
+        }
+        if (lookupEl) lookupEl.classList.add('hidden');
         loadStats();
       };
       try {
