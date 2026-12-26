@@ -108,7 +108,27 @@
             </div>
             <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
               <div class="font-bold text-emerald-900">3. Direct Withdrawal Control</div>
-              <p class="text-slate-700">Track live views &amp; referrals in <strong>Manage My Domain</strong> and withdraw your earnings directly from your own Adsterra / Ad Network dashboard.</p>
+              <p class="text-slate-700">Track live views &amp; referrals in <strong>My Dashboard</strong> and withdraw your earnings directly from your own Adsterra / Ad Network dashboard.</p>
+            </div>
+          </div>
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+            <div class="font-bold text-slate-900">Which Ad Platform Is Fastest &amp; Supports 0 Traffic?</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3 rounded-lg bg-white border border-emerald-200">
+                <div class="font-bold text-emerald-800">Adsterra (Fastest · Recommended)</div>
+                <div class="text-[11px] font-semibold text-emerald-700">~3 min verification · 0 traffic required</div>
+                <p class="text-slate-600 mt-1">Verify and get live ad codes in under 3 minutes with zero minimum traffic. Ads work immediately even while your domain is in Pending Review.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-slate-200">
+                <div class="font-bold text-slate-900">Monetag &amp; HilltopAds</div>
+                <div class="text-[11px] font-semibold text-sky-700">~5–30 min · 0-traffic friendly</div>
+                <p class="text-slate-600 mt-1">Quick automated approval with no strict minimum traffic requirement.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-slate-200">
+                <div class="font-bold text-slate-900">Google AdSense</div>
+                <div class="text-[11px] font-semibold text-amber-700">3–14 days · Traffic required</div>
+                <p class="text-slate-600 mt-1">Manual review takes 3–14 days and requires established traffic.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -262,10 +282,14 @@
         <!-- Ad Formats Form -->
         <form id="manage-form" class="rounded-2xl bg-white border border-slate-200 p-6 space-y-3.5 shadow-xs">
           <h3 class="text-base font-bold text-slate-900">Configure All Ad Formats</h3>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+            <div><strong>Tip (Fastest &amp; 0 Traffic):</strong> Your ads work <strong>immediately</strong> even while your domain is in <em>Pending Review</em>, and you can <strong>change/update your ad codes anytime</strong>!</div>
+            <div class="text-[11px] text-emerald-800">• <strong>Adsterra (Recommended):</strong> ~3 min approval, <strong>0 traffic required</strong> • <strong>Monetag / HilltopAds:</strong> ~5–30 min, 0-traffic friendly • <strong>AdSense:</strong> 3–14 days, needs traffic.</div>
+          </div>
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Ad Network *</span>
             <select id="m-net" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm">
-              <option value="Adsterra">Adsterra</option>
+              <option value="Adsterra">Adsterra (Fastest · ~3 min · 0 Traffic)</option>
               <option value="Monetag">Monetag</option>
               <option value="HilltopAds">HilltopAds</option>
               <option value="AdSense">Google AdSense</option>
@@ -273,8 +297,8 @@
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="text-xs font-semibold text-slate-700">Banner Ad Script URL or Snippet (Upside &amp; Footer Banner)</span>
-            <input id="m-banner" type="text" placeholder="https://.../invoke.js or <script>...</script>" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+            <span class="text-xs font-semibold text-slate-700">Banner Ad Script URL or Snippet (Upside &amp; Footer Banner) *</span>
+            <input id="m-banner" type="text" required placeholder="https://.../invoke.js or <script>...</script>" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-slate-700">Native Banner Ad Script / URL (Optional)</span>
@@ -293,19 +317,19 @@
             <input id="m-meta" type="text" placeholder='<meta name="..." content="..." />' class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
           <div class="pt-2 border-t border-slate-100 space-y-2.5">
-            <div class="text-xs font-bold text-slate-800">All Adsterra Banner Sizes &amp; Smartlink (Optional)</div>
+            <div class="text-xs font-bold text-slate-800">Top &amp; Banner Sizes (* Mandatory) + Smartlink (Optional)</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <label class="block space-y-1">
-                <span class="text-[11px] font-semibold text-slate-600">Banner 728×90 (Desktop Top)</span>
-                <input id="m-b728" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+                <span class="text-[11px] font-semibold text-slate-700">Banner 728×90 (Desktop Top) *</span>
+                <input id="m-b728" type="text" required placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
               </label>
               <label class="block space-y-1">
-                <span class="text-[11px] font-semibold text-slate-600">Banner 320×50 (Mobile Top)</span>
-                <input id="m-b320" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+                <span class="text-[11px] font-semibold text-slate-700">Banner 320×50 (Mobile Top) *</span>
+                <input id="m-b320" type="text" required placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
               </label>
               <label class="block space-y-1">
-                <span class="text-[11px] font-semibold text-slate-600">Banner 468×60 (Mid / Footer)</span>
-                <input id="m-b468" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+                <span class="text-[11px] font-semibold text-slate-700">Banner 468×60 (Mid / Footer) *</span>
+                <input id="m-b468" type="text" required placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
               </label>
               <label class="block space-y-1">
                 <span class="text-[11px] font-semibold text-slate-600">Banner 300×250 (Card / Rectangle)</span>
@@ -355,6 +379,10 @@
           <p class="text-xs text-slate-600">Your Subdomain: <span id="res-url" class="font-mono font-bold text-emerald-700"></span></p>
           <p class="text-xs text-slate-600">Partner Key (for Manage My Domain): <span id="res-key" class="font-mono font-bold text-slate-900"></span></p>
           <p class="text-xs text-slate-600">Shareable Partner Code: <span id="res-code" class="font-mono font-bold text-sky-700"></span></p>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 text-left space-y-1">
+            <div><strong>Your subdomain &amp; ads work immediately</strong> (even while in Pending Review) so you can start earning right away!</div>
+            <div><strong>Fastest Ad Platform Hint:</strong> Use <strong>Adsterra</strong> (~3 min integration &amp; approval, <strong>0 traffic needed</strong>). <strong>Monetag / HilltopAds</strong> also support 0–low traffic (~5–30 min). <strong>Google AdSense</strong> takes 3–14 days and needs traffic.</div>
+          </div>
           <button id="go-manage-after-claim" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold cursor-pointer">
             Go to Manage My Domain →
           </button>
