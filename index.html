@@ -292,6 +292,39 @@
             <span class="text-xs font-semibold text-slate-700">Site Verification &lt;meta&gt; Tag (Optional)</span>
             <input id="m-meta" type="text" placeholder='<meta name="..." content="..." />' class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
           </label>
+          <div class="pt-2 border-t border-slate-100 space-y-2.5">
+            <div class="text-xs font-bold text-slate-800">All Adsterra Banner Sizes &amp; Smartlink (Optional)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-[11px] font-semibold text-slate-600">Banner 728×90 (Desktop Top)</span>
+                <input id="m-b728" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-semibold text-slate-600">Banner 320×50 (Mobile Top)</span>
+                <input id="m-b320" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-semibold text-slate-600">Banner 468×60 (Mid / Footer)</span>
+                <input id="m-b468" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-semibold text-slate-600">Banner 300×250 (Card / Rectangle)</span>
+                <input id="m-b300" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-semibold text-slate-600">Banner 160×600 (Skyscraper)</span>
+                <input id="m-b160x600" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-semibold text-slate-600">Banner 160×300 (Half Skyscraper)</span>
+                <input id="m-b160x300" type="text" placeholder="https://.../invoke.js" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+              </label>
+            </div>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-semibold text-slate-600">Smartlink URL (Optional)</span>
+              <input id="m-smartlink" type="text" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+            </label>
+          </div>
           <div id="m-msg" class="hidden p-3 rounded-xl text-xs"></div>
           <button id="m-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">
             Save Ad Configuration
@@ -670,6 +703,13 @@
           document.getElementById('m-socialbar').value = s.socialBarAdUrl || '';
           document.getElementById('m-popunder').value = s.popunderAdUrl || '';
           document.getElementById('m-meta').value = s.verificationMeta || '';
+          document.getElementById('m-b728').value = s.banner728x90 || '';
+          document.getElementById('m-b320').value = s.banner320x50 || '';
+          document.getElementById('m-b468').value = s.banner468x60 || '';
+          document.getElementById('m-b300').value = s.banner300x250 || '';
+          document.getElementById('m-b160x600').value = s.banner160x600 || '';
+          document.getElementById('m-b160x300').value = s.banner160x300 || '';
+          document.getElementById('m-smartlink').value = s.smartlinkUrl || '';
           document.getElementById('stats-panel').classList.remove('hidden');
           if (s.preSetupRequested) {
             const pm = document.getElementById('presetup-msg');
@@ -749,6 +789,13 @@
               socialBarAdUrl: document.getElementById('m-socialbar').value.trim(),
               popunderAdUrl: document.getElementById('m-popunder').value.trim(),
               verificationMeta: document.getElementById('m-meta').value.trim(),
+              banner728x90: document.getElementById('m-b728').value.trim(),
+              banner320x50: document.getElementById('m-b320').value.trim(),
+              banner468x60: document.getElementById('m-b468').value.trim(),
+              banner300x250: document.getElementById('m-b300').value.trim(),
+              banner160x600: document.getElementById('m-b160x600').value.trim(),
+              banner160x300: document.getElementById('m-b160x300').value.trim(),
+              smartlinkUrl: document.getElementById('m-smartlink').value.trim(),
             }),
           });
           const data = await res.json();
