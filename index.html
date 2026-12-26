@@ -168,7 +168,7 @@
 
       <!-- PAGE 2: SEPARATE MANAGE MY DOMAIN VIEW -->
       <section id="view-manage" class="hidden max-w-3xl mx-auto space-y-5">
-        <!-- Account Saved Domains Strip (when logged in) -->
+        <!-- Account Saved Domains Strip (hidden when opened from dashboard) -->
         <div id="account-domains-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
           <div class="text-xs font-bold text-emerald-900">Your Saved Domains (<span id="acc-email-label"></span>)</div>
           <div id="acc-domains-list" class="flex flex-wrap gap-2"></div>
@@ -326,9 +326,14 @@
             </label>
           </div>
           <div id="m-msg" class="hidden p-3 rounded-xl text-xs"></div>
-          <button id="m-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">
-            Save Ad Configuration
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="m-submit" type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">
+              Save Ad Configuration
+            </button>
+            <button type="button" onclick="switchPage('dashboard'); refreshDashboard();" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">
+              ← Back to My Dashboard
+            </button>
+          </div>
         </form>
       </section>
     </main>
@@ -834,13 +839,25 @@
         const container = document.getElementById('dash-domains-container');
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem('sentinel_info_session_v1') || '{}'); } catch {}
-        const domains = Array.isArray(saved.domains) ? saved.domains : [];
+        let base = '';
+        try { base = await resolveFastestBackend(); } catch {}
+        let domains = Array.isArray(saved.domains) ? saved.domains : [];
+        if (base && saved?.account?.email) {
+          try {
+            const md = await fetch(base.replace(/\/$/, '') + '/api/collab/my-domains?email=' + encodeURIComponent(saved.account.email));
+            const mdj = await md.json();
+            if (md.ok && mdj.ok && Array.isArray(mdj.domains)) {
+              domains = mdj.domains;
+              saved.domains = domains;
+              currentSession = saved;
+              localStorage.setItem('sentinel_info_session_v1', JSON.stringify(saved));
+            }
+          } catch {}
+        }
         if (!domains.length) {
           container.innerHTML = '<div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">Sign in or claim a domain to see your live trackers and shareable revenue links here.</div>';
           return;
         }
-        let base = '';
-        try { base = await resolveFastestBackend(); } catch {}
         const enriched = await Promise.all(domains.map(async (d) => {
           if (base && d.subdomain && d.partnerKey) {
             try {
@@ -945,12 +962,14 @@
         const titleEl = document.getElementById('managing-domain-title');
         const badgeEl = document.getElementById('managing-domain-badge');
         const lookupEl = document.getElementById('manual-lookup-box');
+        const accBox = document.getElementById('account-domains-box');
         if (titleEl) titleEl.textContent = sub + '.sentiniel.online';
         if (badgeEl) {
           badgeEl.textContent = 'Key: ' + key;
           badgeEl.classList.remove('hidden');
         }
         if (lookupEl) lookupEl.classList.add('hidden');
+        if (accBox) accBox.classList.add('hidden');
         loadStats();
       };
       try {
